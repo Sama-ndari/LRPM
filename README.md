@@ -100,8 +100,9 @@ font is needed; the PNG are 2000 px wide with no background.
 | `seal-one-colour` | round, in one ink: rubber stamps and embossing |
 
 The page draws the mark from `#logo` in `index.html`; its colours are the
-`--logo-…` variables of `css/base.css`. `images/favicon.svg` is a bolder version
-that stays readable at 16 px.
+`--logo-…` variables of `css/base.css`. `images/icon.svg` is a bolder version
+that stays readable at 16 px; `favicon.ico` and `images/icon-180.png` are made
+from it.
 
 ## Tests
 

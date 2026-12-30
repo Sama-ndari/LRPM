@@ -113,7 +113,7 @@ test('everything is written in both languages', () => {
 
 test('every file and drawing the page asks for exists', () => {
   const page = read('index.html');
-  const [, ...files] = ['', ...page.matchAll(/(?:href|src)="((?:css|js|fonts|images)\/[^"]+)"/g)];
+  const [, ...files] = ['', ...page.matchAll(/(?:href|src)="(favicon\.ico|(?:css|js|fonts|images)\/[^"]+)"/g)];
   assert.ok(files.length > 10);
   for (const [, file] of files) assert.ok(readFileSync(join(__dirname, '..', file)).length, file);
   for (const [, id] of page.matchAll(/<use href="#([^"]+)"/g)) {
