@@ -61,22 +61,6 @@
     padding-block: 7rem;
   }
 
-  .bar-links {
-    display: flex;
-    gap: 0.25rem;
-  }
-
-  .bar-actions {
-    align-items: center;
-    display: flex;
-    gap: 0.75rem;
-  }
-
-  #menu-button,
-  #mobile-menu {
-    display: none;
-  }
-
   #hero {
     padding-bottom: 0;
   }
@@ -132,6 +116,25 @@
 
   .footer-columns {
     grid-template-columns: 1.4fr 1fr 1.4fr 1.2fr;
+  }
+}
+
+/* The full bar needs room for the name, the links and the live button. */
+@media (min-width: 75rem) {
+  .bar-links {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .bar-actions {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  #menu-button,
+  #mobile-menu {
+    display: none;
   }
 }
 

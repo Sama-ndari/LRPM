@@ -166,7 +166,7 @@ function eventRow(event) {
   add.setAttribute('aria-label', say('addLabel', { title }));
   add.querySelector('span').textContent = say('addToCalendar');
   add.addEventListener('click', () => {
-    const texts = { title: `${title}, LRPM`, description: text, location: SITE.address };
+    const texts = { title: `${title}, LRPM Church`, description: text, location: SITE.address };
     downloadCalendarFile(event.id, toCalendarFile(event, texts));
   });
   return row;

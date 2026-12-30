@@ -27,6 +27,25 @@
   --dawn: #f3835b;
   --alert: #b3261e;
   --titles: "Young Serif", Georgia, serif;
+
+  /* The logo, on a light ground. */
+  --logo-green: #8fab16;
+  --logo-teal: #1f8fa6;
+  --logo-navy: #2b2d83;
+  --logo-orange: #e8651a;
+  --logo-brown: #b9744a;
+  --logo-gold: #f2b01e;
+}
+
+/* The logo, on a dark ground. */
+.on-dark,
+#header:is(.is-solid, [data-phase="dusk"], [data-phase="night"]) {
+  --logo-green: #b4d334;
+  --logo-teal: #3fb6cc;
+  --logo-navy: #7f86f0;
+  --logo-orange: #ff8138;
+  --logo-brown: #d8936a;
+  --logo-gold: #ffc54d;
 }
 
 /* ── Base ────────────────────────────────────────────── */
@@ -153,6 +172,12 @@ svg {
 
 .on-dark .heading p {
   color: rgb(255 255 255 / 0.85);
+}
+
+/* A name never cut at the end of a line. */
+.whole,
+.brand {
+  white-space: nowrap;
 }
 
 .large {

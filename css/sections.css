@@ -261,9 +261,8 @@
 }
 
 #contact .logo {
-  color: var(--leaf);
-  height: 3.5rem;
-  width: 3.5rem;
+  height: 5rem;
+  width: 6rem;
 }
 
 .footer-name {

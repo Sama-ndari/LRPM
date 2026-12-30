@@ -38,8 +38,8 @@
 }
 
 .brand .logo {
-  height: 2.5rem;
-  width: 2.5rem;
+  height: 2.75rem;
+  width: 3.3rem;
 }
 
 .bar-links,
@@ -54,6 +54,7 @@
 }
 
 .bar-links a {
+  white-space: nowrap;
   min-height: 2.75rem;
   padding: 0 0.75rem;
 }
@@ -117,6 +118,7 @@
 }
 
 .live {
+  white-space: nowrap;
   align-items: center;
   background: var(--dawn);
   border-radius: 0.75rem;

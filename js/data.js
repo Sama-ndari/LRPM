@@ -4,7 +4,7 @@
  */
 
 const SITE = {
-  name: 'Lahay Roy Prayer Mountain',
+  name: 'Lahai-Roi Prayer Mountain Church',
   email: 'contact@lahayroy.org',
   phone: '+1 (555) 123-4567',
   address: '123 Mountain Road, Prayer Valley, PV 00001',
@@ -132,7 +132,7 @@ const SERMONS = [
 
 /*
  * Shown in the "Donner" window, for example:
- * { label: 'Mobile money', value: '00 00 00 00', holder: 'Lahay Roy' }
+ * { label: 'Mobile money', value: '00 00 00 00', holder: 'Lahai-Roi' }
  * While the list is empty, people are invited to write or call.
  */
 const GIVING_METHODS = [];

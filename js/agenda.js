@@ -89,7 +89,7 @@ function toCalendarFile(event, { title, description, location }) {
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//LRPM//Agenda//FR',
+    'PRODID:-//LRPM Church//Agenda//FR',
     'BEGIN:VEVENT',
     `UID:${event.id}-${stamp(event.startsAt)}@lahayroy.org`,
     `DTSTAMP:${stamp(event.startsAt)}`,
