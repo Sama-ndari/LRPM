@@ -1,0 +1,118 @@
+/* The small mountain that follows the reader, and the arrival at the top. */
+
+#climb {
+  border: 3px solid #fff;
+  border-radius: 1.25rem;
+  bottom: 0.75rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(11 37 32 / 0.3);
+  height: 5rem;
+  opacity: 0;
+  position: fixed;
+  right: 0.75rem;
+  transform: translateY(2rem);
+  transition:
+    --sky-top 1.2s, --sky-low 1.2s, --far 1.2s, --peak 1.2s, --near 1.2s, --front 1.2s,
+    --path 1.2s, --orb 1.2s, --door 1.2s, --stars 1.2s, opacity 0.3s, transform 0.3s, visibility 0.3s;
+  visibility: hidden;
+  width: 5rem;
+  z-index: 20;
+}
+
+#climb.is-shown {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+}
+
+/* Out of the way while someone writes on a phone. */
+body:has(#prayer-form :is(textarea, input:not([type="checkbox"])):focus) #climb {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#climb svg {
+  height: 100%;
+  width: 100%;
+}
+
+#climb .lit {
+  stroke-width: 20;
+}
+
+#climb-stops circle {
+  fill: #fff;
+  stroke: var(--front);
+  stroke-width: 7;
+  transition: fill 0.3s;
+}
+
+#climb-stops .is-reached {
+  fill: #ffc54d;
+}
+
+#climb-stop {
+  background: rgb(11 37 32 / 0.8);
+  border-radius: 0.5rem;
+  bottom: 0.4rem;
+  color: #fff;
+  display: none;
+  font-weight: 600;
+  left: 0.4rem;
+  padding: 0 0.6rem;
+  position: absolute;
+}
+
+/* ── Arrival ─────────────────────────────────────────── */
+
+#arrival {
+  padding: 5rem 0 25rem;
+}
+
+.arrival-text {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 0 1.25rem;
+  position: relative;
+}
+
+.arrival-text h2 {
+  font-size: 2.25rem;
+  line-height: 1.25;
+  max-width: 24rem;
+}
+
+.arrival-text p {
+  color: var(--text-soft);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin-top: 1rem;
+  max-width: 24rem;
+}
+
+.can-move #arrival:not(.is-seen) {
+  --unlit: 1;
+}
+
+.can-move #arrival.is-seen {
+  animation: light-path 2.6s ease-in-out 0.3s backwards;
+}
+
+.can-move #arrival.is-seen .chapel-glow {
+  animation: glow-in 1.6s ease-out 2.4s backwards;
+}
+
+.can-move #arrival.is-seen .arrival-text {
+  animation-delay: 0.2s;
+}
+
+/* The drawing itself is always there: only its light arrives. */
+.can-move #arrival > .wide-scene {
+  animation: none;
+  opacity: 1;
+}
+
+@keyframes glow-in {
+  from {
+    opacity: 0;
+  }
+}

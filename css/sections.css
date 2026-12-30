@@ -1,0 +1,320 @@
+/* The page, from the second screen to the bottom. */
+
+/* ── About ───────────────────────────────────────────── */
+
+.about {
+  display: grid;
+  gap: 3rem 4rem;
+}
+
+.name-story {
+  align-self: end;
+  border-left: 4px solid var(--lamp);
+  padding-left: 1.5rem;
+}
+
+.name-story p {
+  color: var(--stone);
+  margin-top: 0.5rem;
+}
+
+.name-story .large {
+  margin-top: 0.75rem;
+}
+
+.pillars {
+  display: grid;
+  gap: 2.5rem 3rem;
+}
+
+.pillars h3,
+.steps h3 {
+  margin-top: 0.75rem;
+}
+
+.pillars p {
+  color: var(--stone);
+  margin-top: 0.5rem;
+}
+
+/* ── Events ──────────────────────────────────────────── */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-top: 2.5rem;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choice {
+  border: 2px solid var(--line);
+  border-radius: 0.75rem;
+  font-weight: 600;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+}
+
+.choice:hover {
+  border-color: var(--stone);
+}
+
+.choice[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: #fff;
+}
+
+#no-event {
+  color: var(--stone);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin-top: 2.5rem;
+}
+
+#event-list {
+  border-block: 2px solid var(--line);
+  margin-top: 2rem;
+}
+
+.event {
+  display: grid;
+  gap: 1rem 2rem;
+  padding: 2rem 0;
+}
+
+.event + .event {
+  border-top: 2px solid var(--line);
+}
+
+.event-date {
+  align-items: baseline;
+  display: flex;
+  font-family: var(--titles);
+  gap: 0.5rem;
+}
+
+.event-day {
+  font-size: 3.75rem;
+  line-height: 1;
+}
+
+.event-month {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+.event-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.event h3 {
+  margin-top: 0.75rem;
+}
+
+.event-when {
+  color: var(--leaf);
+  font-weight: 600;
+  margin-top: 0.25rem;
+}
+
+.event-text {
+  color: var(--stone);
+  font-size: 1.125rem;
+  line-height: calc(1.75 / 1.125);
+  margin-top: 0.5rem;
+  max-width: 42rem;
+}
+
+.event .button {
+  justify-self: start;
+}
+
+/* ── Sermons ─────────────────────────────────────────── */
+
+.sermons-top {
+  align-items: end;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: space-between;
+}
+
+#sermon-list {
+  display: grid;
+  gap: 3rem 2rem;
+  margin-top: 3rem;
+}
+
+.sermon {
+  position: relative;
+}
+
+.sermon .scene {
+  border-radius: 1rem;
+}
+
+.sermon-play {
+  background: var(--lamp);
+  border-radius: 50%;
+  color: var(--pine-deep);
+  display: grid;
+  height: 4rem;
+  inset: 0;
+  margin: auto;
+  place-items: center;
+  position: absolute;
+  transition: transform 0.15s;
+  width: 4rem;
+}
+
+.sermon-play .icon {
+  fill: currentColor;
+  height: 1.75rem;
+  margin-left: 0.25rem;
+  width: 1.75rem;
+}
+
+.sermon .tag {
+  bottom: 0.75rem;
+  left: 0.75rem;
+  position: absolute;
+}
+
+.sermon h3 {
+  margin-top: 1rem;
+}
+
+/* The whole card can be pressed. */
+.sermon a::after {
+  content: "";
+  inset: 0;
+  position: absolute;
+}
+
+.sermon-about {
+  color: var(--stone);
+  margin-top: 0.25rem;
+}
+
+.sermon-action {
+  color: var(--leaf);
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+@media (hover: hover) {
+  .sermon:hover .sermon-play {
+    transform: scale(1.1);
+  }
+
+  .sermon:hover a,
+  #header li a:hover,
+  #contact a:hover {
+    text-decoration: underline;
+  }
+}
+
+/* ── Visit ───────────────────────────────────────────── */
+
+#visit {
+  background: var(--lamp-soft);
+}
+
+.steps {
+  display: grid;
+  gap: 2.5rem;
+  margin-top: 3rem;
+}
+
+.steps p {
+  color: var(--stone);
+  font-size: 1.125rem;
+  line-height: calc(1.75 / 1.125);
+  margin-top: 0.5rem;
+}
+
+#visit .actions {
+  margin-top: 2.5rem;
+}
+
+/* ── Bottom of the page ──────────────────────────────── */
+
+#contact {
+  background: var(--pine-deep);
+}
+
+.footer-columns {
+  display: grid;
+  gap: 2.5rem;
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 4rem 1.25rem;
+}
+
+#contact .logo {
+  color: var(--leaf);
+  height: 3.5rem;
+  width: 3.5rem;
+}
+
+.footer-name {
+  font-family: var(--titles);
+  font-size: 1.5rem;
+  line-height: calc(2 / 1.5);
+  margin-top: 1rem;
+}
+
+.footer-tagline {
+  color: rgb(255 255 255 / 0.8);
+  margin-top: 0.5rem;
+}
+
+#contact h2 {
+  font-size: 1.25rem;
+  line-height: 1.4;
+}
+
+#contact ul {
+  margin-top: 0.75rem;
+}
+
+#contact li a {
+  align-items: center;
+  display: inline-flex;
+  gap: 0.75rem;
+  min-height: 2.75rem;
+  overflow-wrap: anywhere;
+}
+
+#contact .icon {
+  color: var(--lamp);
+}
+
+#members {
+  font-size: 1.125rem;
+  line-height: calc(1.75 / 1.125);
+}
+
+.footer-end {
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+  color: rgb(255 255 255 / 0.8);
+}
+
+.footer-end > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 2rem;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 1.5rem 1.25rem;
+}

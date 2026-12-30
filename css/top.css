@@ -1,0 +1,268 @@
+/* Top bar and first screen. */
+
+/* ── Top bar ─────────────────────────────────────────── */
+
+#header {
+  color: #fff;
+  inset: 0 0 auto;
+  position: fixed;
+  transition: background-color 0.15s, color 0.15s;
+  z-index: 40;
+}
+
+#header:is([data-phase="dawn"], [data-phase="day"]):not(.is-solid) {
+  color: var(--pine);
+}
+
+#header.is-solid {
+  background: var(--pine);
+}
+
+.bar {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 0.75rem 1.25rem;
+}
+
+.brand {
+  align-items: center;
+  display: flex;
+  font-family: var(--titles);
+  font-size: 1.25rem;
+  gap: 0.75rem;
+  line-height: 1.4;
+}
+
+.brand .logo {
+  height: 2.5rem;
+  width: 2.5rem;
+}
+
+.bar-links,
+.bar-actions {
+  display: none;
+}
+
+#header li a {
+  align-items: center;
+  border-radius: 0.5rem;
+  display: flex;
+}
+
+.bar-links a {
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+}
+
+#menu-button {
+  border-radius: 0.75rem;
+  display: grid;
+  height: 3rem;
+  place-items: center;
+  width: 3rem;
+}
+
+#menu-button .icon {
+  height: 1.75rem;
+  width: 1.75rem;
+}
+
+#menu-button[aria-expanded="true"] .when-closed,
+#menu-button[aria-expanded="false"] .when-open {
+  display: none;
+}
+
+#mobile-menu {
+  max-height: calc(100dvh - 4.5rem);
+  overflow-y: auto;
+  padding: 0 1.25rem 1.5rem;
+}
+
+#mobile-menu li {
+  animation: rise 0.3s ease-out backwards;
+}
+
+#mobile-menu li:nth-child(n + 3) {
+  animation-delay: 0.05s;
+}
+
+#mobile-menu li:nth-child(n + 5) {
+  animation-delay: 0.1s;
+}
+
+#mobile-menu li + li {
+  border-top: 1px solid rgb(255 255 255 / 0.15);
+}
+
+#mobile-menu li a {
+  font-size: 1.25rem;
+  line-height: 1.4;
+  min-height: 3.5rem;
+}
+
+.menu-actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.menu-actions .button {
+  flex-grow: 1;
+}
+
+.live {
+  align-items: center;
+  background: var(--dawn);
+  border-radius: 0.75rem;
+  color: var(--pine-deep);
+  display: inline-flex;
+  font-weight: 600;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+}
+
+.languages {
+  display: flex;
+}
+
+.languages button {
+  border-radius: 0.5rem;
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  opacity: 0.75;
+  padding: 0 0.5rem;
+  text-transform: uppercase;
+}
+
+.languages [aria-pressed="true"] {
+  font-weight: 700;
+  opacity: 1;
+  text-decoration: underline 2px;
+  text-underline-offset: 4px;
+}
+
+/* ── First screen ────────────────────────────────────── */
+
+#hero {
+  display: flex;
+  min-height: 100svh;
+  padding-bottom: 28rem;
+}
+
+/* The day settles: the sun comes up, the path climbs, then the lamps light up. */
+#hero {
+  animation: draw-path 2.4s ease-in-out 0.4s backwards, rise-orb 2.2s ease-out backwards;
+}
+
+#hero .lamp {
+  animation: lamp-lit 0.8s ease-out calc(1.2s + var(--index) * 0.18s) backwards;
+}
+
+.hero-text > * {
+  animation: rise 0.7s ease-out backwards;
+}
+
+.hero-text > :nth-child(2) {
+  animation-delay: 0.12s;
+}
+
+.hero-text > :nth-child(3) {
+  animation-delay: 0.24s;
+}
+
+.hero-text > :nth-child(n + 4) {
+  animation-delay: 0.36s;
+}
+
+/* Leaving the first screen, the sun goes down behind the mountain. */
+@supports (animation-timeline: scroll()) {
+  #hero-scene :is(.sky, .clouds, .summit) {
+    animation: sink linear both;
+    animation-timeline: scroll();
+    animation-range: 0 100vh;
+  }
+
+  #hero-scene .sky {
+    --sink: 220px;
+  }
+
+  #hero-scene .clouds {
+    --sink: 120px;
+  }
+
+  #hero-scene .summit {
+    --sink: 50px;
+  }
+}
+
+@keyframes sink {
+  to {
+    transform: translateY(var(--sink));
+  }
+}
+
+/* On a phone, the summit stays in the middle of the screen. */
+.wide-scene {
+  aspect-ratio: 1440 / 800;
+  bottom: 0;
+  left: 50%;
+  position: absolute;
+  transform: translateX(-70.8%);
+  width: max(54rem, 190vw);
+}
+
+.hero-content {
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 7rem 1.25rem 0;
+  position: relative;
+  width: 100%;
+}
+
+.hero-text {
+  font-size: 1.125rem;
+  line-height: calc(1.75 / 1.125);
+  max-width: 36rem;
+}
+
+#hero h1 {
+  font-size: min(3rem, 13.5vw);
+  line-height: 1.05;
+}
+
+.hero-tagline {
+  color: var(--text-soft);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  margin-top: 1.5rem;
+}
+
+#gathering {
+  margin-top: 1.5rem;
+}
+
+#gathering > * {
+  display: block;
+  font-weight: 400;
+}
+
+#gathering strong {
+  font-weight: 600;
+}
+
+#hero-lamps {
+  margin-top: 0.75rem;
+}
+
+#hero .actions {
+  margin-top: 2rem;
+}

@@ -1,0 +1,164 @@
+/* Wider screens and visitors who asked for less motion. Comes last. */
+
+/* ── Wider screens ───────────────────────────────────── */
+
+@media (min-width: 40rem) {
+  .heading h2 {
+    font-size: 3rem;
+  }
+
+  #hero h1 {
+    font-size: 3.75rem;
+  }
+
+  .pillars,
+  #sermon-list,
+  .footer-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #prayer-form,
+  .done-text,
+  .dialog-content {
+    padding: 2rem;
+  }
+
+  .event {
+    grid-template-columns: 6rem 1fr;
+  }
+
+  .event-date,
+  .event-month {
+    display: block;
+  }
+
+  .event-month {
+    margin-top: 0.25rem;
+  }
+
+  .event h3 {
+    font-size: 1.875rem;
+    line-height: 1.2;
+  }
+
+  .event .button {
+    grid-column: 2;
+  }
+
+  #members {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 48rem) {
+  .steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .wrap {
+    padding-block: 7rem;
+  }
+
+  .bar-links {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .bar-actions {
+    align-items: center;
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  #menu-button,
+  #mobile-menu {
+    display: none;
+  }
+
+  #hero {
+    padding-bottom: 0;
+  }
+
+  .wide-scene {
+    height: 100%;
+    inset: 0;
+    transform: none;
+    width: 100%;
+  }
+
+  #arrival {
+    min-height: 40rem;
+    padding: 9rem 0 14rem;
+  }
+
+  .hero-content {
+    justify-content: center;
+    padding-bottom: 12rem;
+  }
+
+  #hero h1 {
+    font-size: 4.5rem;
+  }
+
+  .about {
+    grid-template-columns: 1.2fr 1fr;
+  }
+
+  .pillars {
+    column-gap: 2rem;
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .prayer {
+    gap: 4rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .event {
+    align-items: center;
+    grid-template-columns: 6rem 1fr auto;
+  }
+
+  .event .button {
+    grid-column: 3;
+  }
+
+  #sermon-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .footer-columns {
+    grid-template-columns: 1.4fr 1fr 1.4fr 1.2fr;
+  }
+}
+
+@media (min-width: 96rem) {
+  #climb {
+    bottom: 1.5rem;
+    height: 9rem;
+    right: 1.5rem;
+    width: 11rem;
+  }
+
+  #climb-stop {
+    display: block;
+  }
+}
+
+/* ── Visitors who asked for less motion ──────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

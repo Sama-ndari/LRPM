@@ -1,0 +1,344 @@
+/* The mountain: its drawing, its four skies and its movements. */
+
+/* ── The mountain: one drawing, four skies ───────────── */
+
+/* Declared as colours so that one sky can turn into the next. */
+@property --sky-top {
+  inherits: true;
+  initial-value: #a8d3e6;
+  syntax: "<color>";
+}
+
+@property --sky-low {
+  inherits: true;
+  initial-value: #e7f3ee;
+  syntax: "<color>";
+}
+
+@property --far {
+  inherits: true;
+  initial-value: #9cc3b9;
+  syntax: "<color>";
+}
+
+@property --peak {
+  inherits: true;
+  initial-value: #4b8a72;
+  syntax: "<color>";
+}
+
+@property --near {
+  inherits: true;
+  initial-value: #2b6d53;
+  syntax: "<color>";
+}
+
+@property --front {
+  inherits: true;
+  initial-value: #1d5342;
+  syntax: "<color>";
+}
+
+@property --path {
+  inherits: true;
+  initial-value: #e9dfbd;
+  syntax: "<color>";
+}
+
+@property --orb {
+  inherits: true;
+  initial-value: #fff6cf;
+  syntax: "<color>";
+}
+
+@property --door {
+  inherits: true;
+  initial-value: #12362f;
+  syntax: "<color>";
+}
+
+@property --stars {
+  inherits: true;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
+/* Part of the path still to draw, from 1 to 0. */
+@property --undrawn {
+  inherits: true;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
+/* Part of the path still to light up, from 1 to 0. */
+@property --unlit {
+  inherits: true;
+  initial-value: 0;
+  syntax: "<number>";
+}
+
+/* How far the sun or the moon still is below its place. */
+@property --rise {
+  inherits: true;
+  initial-value: 0px;
+  syntax: "<length>";
+}
+
+.scene {
+  --sky-top: #10183a;
+  --sky-low: #33406f;
+  --far: #22305a;
+  --peak: #17274a;
+  --near: #0f2a2c;
+  --front: #0a1f1f;
+  --path: #5d6c96;
+  --orb: #f4efd9;
+  --orb-x: 1235px;
+  --orb-y: 150px;
+  --orb-size: 44px;
+  --door: #ffc54d;
+  --text: #fff;
+  --text-soft: #dfe5f4;
+  --stars: 1;
+  --clouds: 0.12;
+  background: linear-gradient(var(--sky-top), var(--sky-low) 78%);
+  color: var(--text);
+  overflow: hidden;
+  position: relative;
+  transition:
+    --sky-top 2s, --sky-low 2s, --far 2s, --peak 2s, --near 2s, --front 2s, --path 2s, --orb 2s,
+    --door 2s, --stars 2s, color 1s;
+}
+
+.scene[data-phase="dawn"] {
+  --sky-top: #a9c9de;
+  --sky-low: #ffd3ad;
+  --far: #d29a92;
+  --peak: #6d7d86;
+  --near: #2f5f52;
+  --front: #1b463c;
+  --path: #f3dcc3;
+  --orb: #fff3d6;
+  --orb-y: 500px;
+  --orb-size: 62px;
+  --text: #12362f;
+  --text-soft: #24483f;
+  --stars: 0;
+  --clouds: 0.7;
+}
+
+.scene[data-phase="day"] {
+  --sky-top: #a8d3e6;
+  --sky-low: #e7f3ee;
+  --far: #9cc3b9;
+  --peak: #4b8a72;
+  --near: #2b6d53;
+  --front: #1d5342;
+  --path: #e9dfbd;
+  --orb: #fff6cf;
+  --orb-y: 130px;
+  --orb-size: 50px;
+  --door: #12362f;
+  --text: #12362f;
+  --text-soft: #24483f;
+  --stars: 0;
+  --clouds: 0.7;
+}
+
+.scene[data-phase="dusk"] {
+  --sky-top: #2f2f5f;
+  --sky-low: #c4634d;
+  --far: #8f5a72;
+  --peak: #463f63;
+  --near: #1f3b41;
+  --front: #122b2d;
+  --path: #b98d97;
+  --orb: #ffd9a0;
+  --orb-x: 735px;
+  --orb-y: 505px;
+  --orb-size: 56px;
+  --stars: 0.25;
+  --clouds: 0.18;
+}
+
+.drawings {
+  height: 0;
+  position: absolute;
+  width: 0;
+}
+
+.stars {
+  fill: #fff;
+  opacity: var(--stars);
+}
+
+.orb {
+  cx: var(--orb-x);
+  cy: calc(var(--orb-y) + var(--rise));
+  fill: var(--orb);
+  r: var(--orb-size);
+}
+
+.stars circle:nth-child(3n) {
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+.stars circle:nth-child(4n) {
+  animation: twinkle 7s ease-in-out 2s infinite;
+}
+
+.clouds {
+  fill: #fff;
+  opacity: var(--clouds);
+  transition: opacity 2s;
+}
+
+.cloud {
+  animation: drift 70s ease-in-out infinite alternate;
+}
+
+.cloud:nth-child(2) {
+  animation-duration: 95s;
+  animation-direction: alternate-reverse;
+}
+
+.cloud:nth-child(3) {
+  animation-duration: 80s;
+}
+
+.far {
+  fill: var(--far);
+}
+
+.peak {
+  fill: var(--peak);
+}
+
+.near {
+  fill: var(--near);
+}
+
+.front,
+.chapel {
+  fill: var(--front);
+}
+
+.door {
+  fill: var(--door);
+}
+
+.path {
+  fill: none;
+  stroke: var(--path);
+  stroke-dasharray: 1;
+  stroke-dashoffset: var(--undrawn);
+  stroke-linecap: round;
+  stroke-width: 9;
+}
+
+.lamp {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.lamp-flame {
+  fill: #ffc54d;
+  stroke: #fff3d1;
+  stroke-width: 2;
+}
+
+.lamp-halo {
+  animation: lamp-breathe 4s ease-in-out infinite;
+  fill: #ffc54d;
+  opacity: 0.3;
+}
+
+/* The path already climbed. */
+.lit {
+  stroke: #ffc54d;
+  stroke-dashoffset: var(--unlit);
+}
+
+.flying-lamp {
+  background: #ffc54d;
+  border-radius: 50%;
+  box-shadow: 0 0 0 0.6rem rgb(255 197 77 / 0.35), 0 0 3rem #ffc54d;
+  height: 1.75rem;
+  left: -0.875rem;
+  pointer-events: none;
+  position: absolute;
+  top: -0.875rem;
+  width: 1.75rem;
+  z-index: 30;
+}
+
+@keyframes lamp-lit {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+
+  60% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+}
+
+@keyframes lamp-breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateX(-90px);
+  }
+
+  to {
+    transform: translateX(150px);
+  }
+}
+
+@keyframes draw-path {
+  from {
+    --undrawn: 1;
+  }
+}
+
+@keyframes light-path {
+  from {
+    --unlit: 1;
+  }
+}
+
+@keyframes rise-orb {
+  from {
+    --rise: 260px;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+}
+
+/* A small picture of the mountain alone. */
+.scene-close {
+  aspect-ratio: 16 / 9;
+}
+
+.scene-close > svg {
+  height: 100%;
+  inset: 0;
+  position: absolute;
+  width: 100%;
+}
